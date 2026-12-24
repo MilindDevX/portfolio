@@ -88,9 +88,9 @@ export const projects = [
       { title: "Test on real Postgres", detail: "Every integration test creates and drops its own schema, so the suite runs in parallel under the race detector and leaves nothing behind." },
     ],
     behavior: "Clients enqueue with idempotency keys and optional delays, or inside their own transaction with EnqueueTx. A worker pool runs handlers with heartbeats, timeouts and graceful shutdown; failures retry with exponential backoff and jitter, then move to a dead-letter table that the HTTP API can list and retry. Prometheus metrics report queue depth, lag and run outcomes.",
-    evidence: "Go 1.26+, pgx and Postgres. The full suite of 55 integration tests passed with go test -race against a local Postgres 18 on 17 Nov 2026; GitHub Actions runs the same suite. Milestones 1 and 2 of 4 (core queue, HTTP service) are done.",
+    evidence: "Go 1.26+, pgx and Postgres. Released as v0.1.0 on 24 Dec 2026. All 60 tests passed with go test -race against a local Postgres 18 that day; GitHub Actions runs the same suite on Postgres 17. One test force-kills worker processes mid-job and another cuts their database connections: no job was lost, and only interrupted jobs ran again. With jobs that do nothing, an 8 GB M3 MacBook Pro ran about 4,300 jobs per second with 10 workers and 5,600 with 50 (medians of five runs).",
     reflection: "The interesting bugs live between “the worker finished” and “the database knows it finished”. Fencing acks with a lease token is what turns at-least-once from a promise into a property you can test.",
-    next: "Benchmarks for claim throughput under contention, then chaos tests that kill workers and Postgres connections mid-job.",
+    next: "Retry saving a result after a dropped connection. Today, if the connection drops while a job is running, the finished job runs again once its lease expires.",
     stack: ["Go", "PostgreSQL", "pgx", "Prometheus", "Docker"],
     source: "https://github.com/MilindDevX/skipq",
   },
@@ -153,7 +153,7 @@ export const nextFeatured = (slug: Project["slug"]) => { const i = featuredProje
 export const proofPoints = [
   { figure: "9.28", label: "CGPA out of 10, B.Tech CS & AI" },
   { figure: "79 tests", label: "evalbar, published on PyPI", href: "https://pypi.org/project/evalbar/" },
-  { figure: "55/55", label: "skipq integration tests pass under go test ‑race", href: "https://github.com/MilindDevX/skipq" },
+  { figure: "60/60", label: "skipq tests pass under go test ‑race", href: "https://github.com/MilindDevX/skipq" },
   { figure: "#2293", label: "Merged into nanocoder, an open-source coding agent", href: "https://github.com/Nano-Collective/nanocoder/pull/2293" },
 ] as const;
 

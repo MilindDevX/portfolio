@@ -495,7 +495,7 @@ test("optimized local identity and approved fonts ship as WebP/WOFF2", async () 
 test("project specimens use authentic home or demo dashboard captures", async () => {
   const [landing, routeLens, feedback, market, skipq] = await Promise.all([page("/"), page("/work/routelens"), page("/work/feedbackos"), page("/work/medmarket"), page("/work/skipq")]);
   assert.ok(routeLens.html.includes("routelens-directory-home.webp"), "RouteLens needs its public directory home");
-  for (const result of [landing, skipq]) assert.ok(result.html.includes("skipq-race-test-run.webp"), "skipq needs its real test-run capture");
+  for (const result of [landing, skipq]) assert.ok(result.html.includes("skipq-v0-1-0-test-run.webp"), "skipq needs its real test-run capture");
   for (const result of [landing, feedback]) assert.ok(result.html.includes("feedbackos-review-queue.webp"), "FeedbackOS needs its seeded review-queue capture");
   for (const result of [landing, market]) assert.ok(result.html.includes("medmarket-admin-dashboard.webp"), "MedMarket needs its public demo dashboard");
   assert.ok(landing.html.includes("48 seed items. Needs Review marks low-confidence classifications; not usage or traction."));
@@ -585,7 +585,7 @@ test("responses carry baseline security headers", async () => {
 test("landing hero leads with linked proof points and the merged outside contribution", async () => {
   const { html } = await page("/");
   const hero = html.slice(html.indexOf('id="hero-title"'), html.indexOf('class="hero-copy"'));
-  for (const figure of ["9.28", "79 tests", "55/55", "#2293"]) assert.ok(hero.includes(figure), `hero proof needs ${figure}`);
+  for (const figure of ["9.28", "79 tests", "60/60", "#2293"]) assert.ok(hero.includes(figure), `hero proof needs ${figure}`);
   for (const href of ["https://pypi.org/project/evalbar/", "https://github.com/MilindDevX/skipq", "https://github.com/Nano-Collective/nanocoder/pull/2293"]) assert.ok(hero.includes(`href="${href}"`), `hero proof must link ${href}`);
   for (const weak of ["LeetCode", "Codeforces"]) assert.ok(!html.includes(weak), `${weak} counts stay off the landing page`);
   assert.ok(html.includes("Outside contributions"));
