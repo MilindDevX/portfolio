@@ -152,7 +152,7 @@ export const nextFeatured = (slug: Project["slug"]) => { const i = featuredProje
 // Hero proof strip: each figure links to public evidence except the CGPA, which comes from a college-issued record.
 export const proofPoints = [
   { figure: "9.28", label: "CGPA out of 10, B.Tech CS & AI" },
-  { figure: "79 tests", label: "evalbar, published on PyPI", href: "https://pypi.org/project/evalbar/" },
+  { figure: "140 tests", label: "evalbar, published on PyPI", href: "https://pypi.org/project/evalbar/" },
   { figure: "60/60", label: "skipq tests pass under go test ‑race", href: "https://github.com/MilindDevX/skipq" },
   { figure: "#2293", label: "Merged into nanocoder, an open-source coding agent", href: "https://github.com/Nano-Collective/nanocoder/pull/2293" },
 ] as const;

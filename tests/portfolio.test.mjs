@@ -585,7 +585,7 @@ test("responses carry baseline security headers", async () => {
 test("landing hero leads with linked proof points and the merged outside contribution", async () => {
   const { html } = await page("/");
   const hero = html.slice(html.indexOf('id="hero-title"'), html.indexOf('class="hero-copy"'));
-  for (const figure of ["9.28", "79 tests", "60/60", "#2293"]) assert.ok(hero.includes(figure), `hero proof needs ${figure}`);
+  for (const figure of ["9.28", "140 tests", "60/60", "#2293"]) assert.ok(hero.includes(figure), `hero proof needs ${figure}`);
   for (const href of ["https://pypi.org/project/evalbar/", "https://github.com/MilindDevX/skipq", "https://github.com/Nano-Collective/nanocoder/pull/2293"]) assert.ok(hero.includes(`href="${href}"`), `hero proof must link ${href}`);
   for (const weak of ["LeetCode", "Codeforces"]) assert.ok(!html.includes(weak), `${weak} counts stay off the landing page`);
   assert.ok(html.includes("Outside contributions"));

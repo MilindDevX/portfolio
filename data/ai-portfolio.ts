@@ -1,7 +1,7 @@
 // ABOUTME: Evidence-bounded content for the standalone applied-AI portfolio.
 // AI hero proof strip: three AI-relevant figures, each linked to public evidence. The CGPA is in the Current chapter section, so it is not repeated here.
 export const aiProofPoints = [
-  { figure: "79 tests", label: "evalbar, LLM evals on PyPI", href: "https://pypi.org/project/evalbar/" },
+  { figure: "140 tests", label: "evalbar, LLM evals on PyPI", href: "https://pypi.org/project/evalbar/" },
   { figure: "13.5 → 7.5", label: "C-MAPSS near-failure RMSE, five-person team", href: "https://github.com/vks-g/cmapss-rul-hybrid" },
   { figure: "#2293", label: "Merged into nanocoder, an open-source coding agent", href: "https://github.com/Nano-Collective/nanocoder/pull/2293" },
 ] as const;
